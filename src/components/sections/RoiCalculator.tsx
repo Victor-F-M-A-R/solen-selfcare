@@ -61,7 +61,7 @@ export function RoiCalculator() {
               </p>
               <div
                 className={cn(
-                  'relative z-10 bg-clip-text text-4xl font-black tracking-tight text-transparent transition-all md:text-5xl',
+                  'relative z-10 flex items-center justify-center bg-clip-text text-3xl font-black tracking-tight text-transparent transition-all sm:text-4xl md:text-5xl',
                   patients < 5
                     ? 'bg-gradient-to-b from-red-400 to-red-600'
                     : 'bg-gradient-to-b from-[#0df2f2] to-cyan-600'
@@ -71,7 +71,6 @@ export function RoiCalculator() {
                   value={potentialRevenue}
                   prefix="R$ "
                   decimals={2}
-                  maxValue={750000}
                 />
               </div>
               <p className="relative z-10 mt-2 flex items-center justify-center gap-1 text-xs text-green-400">

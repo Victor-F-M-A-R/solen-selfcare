@@ -9,8 +9,6 @@ interface AnimatedCounterProps {
   suffix?: string;
   decimals?: number;
   className?: string;
-  /** Valor máximo esperado para calcular largura mínima estável */
-  maxValue?: number;
 }
 
 export function AnimatedCounter({
@@ -19,18 +17,7 @@ export function AnimatedCounter({
   suffix = "",
   decimals = 0,
   className,
-  maxValue,
 }: AnimatedCounterProps) {
-  // Calcula a largura mínima baseada no valor máximo para evitar layout shift
-  const getMinWidth = () => {
-    if (!maxValue) return undefined;
-    const formattedMax = maxValue.toLocaleString("pt-BR", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
-    // Retorna quantidade de caracteres como ch units
-    return `${(prefix + formattedMax + suffix).length}ch`;
-  };
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   
@@ -62,10 +49,8 @@ export function AnimatedCounter({
   return (
     <span
       ref={ref}
-      className={`tabular-nums ${className ?? ""}`}
+      className={`tabular-nums text-center ${className ?? ""}`}
       style={{
-        display: "inline-block",
-        minWidth: getMinWidth(),
         // Herda estilos de texto do pai (incluindo gradiente)
         backgroundImage: "inherit",
         backgroundClip: "inherit",
