@@ -37,9 +37,9 @@ export function Hero() {
       </div>
 
       {/* Right Column - Phone Mockup */}
-      <div className="relative z-10 flex flex-1 items-center justify-center">
-        {/* Ambient Glow behind phone */}
-        <div className="absolute h-[500px] w-[500px] rounded-full bg-[#0df2f2]/10 blur-[100px]" />
+      <div className="relative z-10 flex flex-1 items-center justify-center overflow-visible">
+        {/* Ambient Glow behind phone - contained */}
+        <div className="absolute h-[300px] w-[300px] md:h-[500px] md:w-[500px] rounded-full bg-[#0df2f2]/10 blur-[100px]" />
         <CustomMockup>
           <StitchChatDemo />
         </CustomMockup>

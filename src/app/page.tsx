@@ -6,10 +6,12 @@ import { RevenueComparisonChart } from '@/components/sections/revenue-comparison
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col overflow-x-hidden bg-slate-950 pt-16">
-      {/* Ambient Glow */}
-      <div className="absolute top-0 left-[-100px] h-[300px] w-[300px] rounded-full bg-[#0df2f2]/15 blur-[100px] pointer-events-none" />
-      <div className="absolute top-[20%] right-[-100px] h-[400px] w-[400px] rounded-full bg-[#0df2f2]/10 blur-[100px] opacity-60 pointer-events-none" />
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-slate-950 pt-16">
+      {/* Ambient Glow - contained to prevent horizontal scroll */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-32 -top-32 h-[300px] w-[300px] rounded-full bg-[#0df2f2]/15 blur-[100px]" />
+        <div className="absolute right-0 top-[20%] h-[400px] w-[400px] translate-x-1/2 rounded-full bg-[#0df2f2]/10 blur-[100px] opacity-60" />
+      </div>
 
       <Navbar />
       <Hero />
