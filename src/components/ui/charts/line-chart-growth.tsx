@@ -24,7 +24,7 @@ export function LineChartGrowth() {
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+          transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ filter: "drop-shadow(0 0 8px #0df2f2)" }}
         />
         <motion.path

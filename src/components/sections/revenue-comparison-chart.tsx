@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, memo } from "react";
 import {
   AreaChart,
   Area,
@@ -74,7 +74,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
   return null;
 };
 
-export function RevenueComparisonChart() {
+function RevenueComparisonChartComponent() {
   const [isSolenActive, setIsSolenActive] = useState(false);
 
   return (
@@ -83,10 +83,10 @@ export function RevenueComparisonChart() {
         <div className="mb-8 flex flex-col items-center justify-between gap-4 md:flex-row">
           <div>
             <h2 className="mb-1 text-2xl font-bold text-white">
-              Projeção de Faturamento
+              Projeção de faturamento em 6 meses
             </h2>
             <p className="text-sm text-gray-400">
-              Comparativo real: Clínica Tradicional vs. Clínica Automatizada
+              Comparativo: clínica tradicional vs clínica com IA
             </p>
           </div>
           <div className="flex items-center space-x-3 rounded-full border border-white/5 bg-slate-900/50 p-3">
@@ -138,14 +138,14 @@ export function RevenueComparisonChart() {
                 dataKey="name"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 12, fontFamily: "Inter" }}
+                tick={{ fill: "#94a3b8", fontSize: 12, fontFamily: "var(--font-geist-sans)" }}
                 dy={10}
               />
 
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 12, fontFamily: "Inter" }}
+                tick={{ fill: "#94a3b8", fontSize: 12, fontFamily: "var(--font-geist-sans)" }}
                 tickFormatter={formatCurrency}
                 dx={-10}
                 width={70}
@@ -153,7 +153,6 @@ export function RevenueComparisonChart() {
 
               <Tooltip content={<CustomTooltip />} />
 
-              {/* Área Tradicional */}
               <Area
                 type="monotone"
                 dataKey="tradicional"
@@ -166,7 +165,6 @@ export function RevenueComparisonChart() {
                 animationDuration={1000}
               />
 
-              {/* Área Solen (só renderiza se active) */}
               {isSolenActive && (
                 <Area
                   type="monotone"
@@ -188,13 +186,12 @@ export function RevenueComparisonChart() {
           </ResponsiveContainer>
         </div>
 
-        {/* Legenda */}
         <div className="mt-6 flex items-center justify-center gap-6">
           <div className="flex items-center gap-2">
             <div
               className={`h-3 w-3 rounded-full ${isSolenActive ? "bg-slate-500" : "bg-red-400"}`}
             />
-            <span className="text-xs text-gray-400">Clínica Tradicional</span>
+            <span className="text-xs text-gray-400">Clínica tradicional</span>
           </div>
           {isSolenActive && (
             <div className="flex items-center gap-2">
@@ -210,9 +207,7 @@ export function RevenueComparisonChart() {
           <div className="mt-6 rounded-xl border border-[#0df2f2]/20 bg-[#0df2f2]/5 p-4 text-center">
             <p className="text-sm text-gray-300">
               Diferença acumulada em 6 meses:{" "}
-              <span className="font-bold text-[#0df2f2]">
-                + R$ 405.000
-              </span>
+              <span className="font-bold text-[#0df2f2]">+ R$ 405.000</span>
             </p>
           </div>
         )}
@@ -220,3 +215,5 @@ export function RevenueComparisonChart() {
     </section>
   );
 }
+
+export const RevenueComparisonChart = memo(RevenueComparisonChartComponent);

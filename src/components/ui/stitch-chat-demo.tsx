@@ -41,7 +41,11 @@ export function StitchChatDemo() {
       </div>
 
       {/* Área de Mensagens */}
-      <div className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden space-y-3 p-3 bg-[#0b141a]" style={{ scrollbarWidth: 'thin', scrollbarColor: '#374151 transparent' }}>
+      <div
+        className="relative z-10 flex-1 overscroll-contain overflow-y-auto overflow-x-hidden space-y-3 p-3 bg-[#0b141a]"
+        style={{ scrollbarWidth: 'thin', scrollbarColor: '#374151 transparent' }}
+        onWheel={(event) => event.stopPropagation()}
+      >
         {/* Data */}
         <div className="my-2 flex justify-center">
           <span className="rounded-lg bg-slate-800/80 px-2.5 py-1 text-[10px] font-medium text-gray-300 shadow-sm">Hoje</span>
